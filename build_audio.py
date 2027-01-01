@@ -60,7 +60,18 @@ async def speak(text, voice, output):
     files = []
     for index, chunk in enumerate(pieces):
         path = temp / f"part{index:03d}.mp3"
-        await edge_tts.Communicate(chunk, voice=voice, rate="-12%").save(str(path))
+        
+        for attempt in range(5):
+            try:
+                await edge_tts.Communicate(
+                    chunk, voice=voice, rate="-12%"
+                ).save(str(path))
+                break
+            except Exception:
+                if attempt == 4:
+                    raise
+                await asyncio.sleep(5 * (attempt + 1))
+
         if path.stat().st_size == 0:
             raise RuntimeError(f"Empty audio fragment: {path}")
         files.append(path)
