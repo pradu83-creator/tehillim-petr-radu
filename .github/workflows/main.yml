@@ -35,9 +35,13 @@ jobs:
       - name: Generate six prayers
         run: python build_audio.py
 
+      - name: Generate family prayers
+        run: python build_family_audio.py
+
       - name: Prepare website
         run: |
-          cp index.html site/index.html
+          cp index.html site/index.html           mkdir -p site/family
+          cp family/index.html site/family/index.html
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
