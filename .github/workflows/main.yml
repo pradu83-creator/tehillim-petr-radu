@@ -40,7 +40,8 @@ jobs:
 
       - name: Prepare website
         run: |
-          cp index.html site/index.html           mkdir -p site/family
+          cp index.html site/index.html  
+          mkdir -p site/family
           cp family/index.html site/family/index.html
 
       - name: Configure GitHub Pages
